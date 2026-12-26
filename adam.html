@@ -167,12 +167,13 @@
     const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
     const isMobile=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
     const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-    function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show');clearTimeout(window.installBannerTimer);window.installBannerTimer=setTimeout(()=>installBanner.classList.remove('show'),4000)}
-    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(isMobile)showInstallBanner()});
+    function hideInstallBanner(){clearTimeout(window.installBannerTimer);installBanner.classList.remove('show')}
+    function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show');clearTimeout(window.installBannerTimer);window.installBannerTimer=setTimeout(hideInstallBanner,4000)}
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(isMobile&&!installBanner.classList.contains('show'))showInstallBanner()});
     async function openInstallPrompt(){showInstallBanner();if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط زر المشاركة ⎋ في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='افتح قائمة المتصفح ⋮، ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»'}};
     installButton.onclick=openInstallPrompt;
     document.getElementById('navInstall')?.addEventListener('click',openInstallPrompt);
-    installBanner.querySelector('.install-close').onclick=()=>installBanner.classList.remove('show');
+    installBanner.querySelector('.install-close').onclick=hideInstallBanner;
     if(isMobile&&!isStandalone)setTimeout(showInstallBanner,900);
     window.addEventListener('appinstalled',()=>{installBanner.classList.remove('show');localStorage.setItem('installPromptSeen','1')});
     if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(registration=>{if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'})}).catch(()=>{})})}
