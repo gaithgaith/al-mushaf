@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#1f7a5a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="المصحف الشريف">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>المصحف الشريف</title>
   <style>
     :root{--ink:#1d2b25;--cream:#f5f7f2;--paper:#fff;--green:#1f7a5a;--green-dark:#15543f;--green-soft:#e7f2ec;--gold:#bd9a5f;--gold-light:#d9bc7b;--brown:#261c12}
@@ -55,6 +55,9 @@
     .floating-player{position:fixed;z-index:70;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 10px 35px rgba(31,122,90,.22);opacity:0;transform:translateY(20px);pointer-events:none;transition:.25s}.floating-player.show{opacity:1;transform:none;pointer-events:auto}.player-play{width:43px;height:43px;border:0;border-radius:13px;background:var(--green);color:white;cursor:pointer}.player-info strong{display:block;font-size:12px}.player-info span{display:block;color:#7d8a82;font:600 10px Tahoma}
 
     .bottom-nav{display:none}
+    .install-banner{position:fixed;z-index:80;left:12px;right:12px;bottom:84px;display:none;align-items:center;gap:10px;padding:10px;border:1px solid #dde7e1;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 12px 35px rgba(31,122,90,.22);backdrop-filter:blur(16px)}
+    .install-banner.show{display:flex}.install-banner img{width:48px;height:48px;border-radius:12px}.install-copy{min-width:0;flex:1}.install-copy strong{display:block;font-size:14px}.install-copy span{display:block;margin-top:2px;color:#7d8a82;font:700 11px Tahoma}.install-button{height:42px;border:0;border-radius:12px;padding:0 14px;background:var(--green);color:#fff;font:800 12px Tahoma}.install-close{width:36px;height:36px;border:0;border-radius:50%;background:#eef4f0;color:#718078;font-size:18px}.install-banner.ios{bottom:84px}
+    @media(display-mode:standalone){.install-banner{display:none!important}}
     body.night{background:#17140f}body.night main .page{background:#1b1a15;color:#ece7d8}body.night .page{background:#1b1a15;box-shadow:inset 0 0 0 7px #252016,inset 0 0 0 9px #1f7a5a,inset 0 0 0 11px #15543f}body.night .verses{color:#eee8d6}body.night .surah-header h1,body.night .bismillah{color:#b9d7c7}body.night .surah-header{border-color:#3c5548}body.night .toolbar .tool-button{background:#272116;color:#e6dcc1;border-color:#705b3b}body.night .verse-number{background:#262116;color:#eadcba}body.night .bottom-nav{background:rgba(35,42,38,.96);border-color:#3c5548}    body.night .daily-card{background:#1b1a15;box-shadow:0 14px 45px rgba(0,0,0,.25)}body.night .adhkar-card,body.night .adhkar-tabs button{background:#1b1a15;border-color:#3c5548;color:#ece7d8}body.night .adhkar-text{color:#eee8d6}body.night .adhkar-tabs button.active{background:var(--green);color:#fff}body.night .daily-ayah{color:#eee8d6}body.night .daily-date,body.night .daily-source{color:#9aa89f}
 
     body.large-text .verses{font-size:clamp(34px,4vw,44px)}
@@ -74,6 +77,7 @@
   <section class="adhkar-page" id="adhkarPage"><div class="adhkar-panel"><div class="adhkar-tabs"><button type="button" data-category="morning">أذكار الصباح</button><button type="button" data-category="evening">أذكار المساء</button><button type="button" data-category="afterPrayer">أذكار بعد الصلاة</button></div><div class="adhkar-list" id="adhkarList"></div></div></section>
   <div class="floating-player" id="player"><button class="player-play" id="playerToggle">▶</button><div class="player-info"><strong id="playerTitle">التلاوة</strong><span id="playerStatus">متوقف</span></div></div>
   <nav class="bottom-nav" aria-label="التنقل"><button class="active" type="button"><span>⌂</span><small>الرئيسية</small></button><button type="button" id="navSurahs"><span>۞</span><small>السور</small></button><button type="button" id="navAdhkar"><span>◉</span><small>الأذكار</small></button><button type="button" id="navNight"><span>☾</span><small>الوضع</small></button></nav>
+  <aside class="install-banner" id="installBanner" aria-live="polite"><img src="icon-192.png" alt="المصحف الشريف"><div class="install-copy"><strong>تثبيت المصحف الشريف</strong><span id="installHint">أضف التطبيق للشاشة الرئيسية للوصول السريع والعمل بدون إنترنت</span></div><button class="install-button" id="installButton" type="button">تثبيت</button><button class="install-close" id="installClose" type="button" aria-label="إغلاق">×</button></aside>
   <script src="quran-data.js"></script>
   <script>
     const surahList=document.getElementById('surahList'),quranContent=document.getElementById('quranContent'),surahTitle=document.getElementById('surahTitle'),surahMeta=document.getElementById('surahMeta'),searchInput=document.getElementById('searchInput'),searchResults=document.getElementById('searchResults'),aside=document.getElementById('aside'),player=document.getElementById('player'),dailyPage=document.getElementById('dailyPage'),quranLayout=document.getElementById('quranLayout'),adhkarPage=document.getElementById('adhkarPage');let surahs=[],currentSurah=1,currentAyahs=[],audio=null,currentVerse=null,dailySelection=null;
@@ -155,7 +159,17 @@
     document.addEventListener('touchstart',event=>{swipeStartX=event.changedTouches[0].clientX},{passive:true});
     document.addEventListener('touchend',event=>{const distance=event.changedTouches[0].clientX-swipeStartX;if(Math.abs(distance)<70)return;if(distance<0)showQuran();else showDaily()},{passive:true});
     if(localStorage.getItem('quranNight')==='1')document.body.classList.add('night');
-    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+    let installPrompt=null;
+    const installBanner=document.getElementById('installBanner'),installButton=document.getElementById('installButton'),installHint=document.getElementById('installHint');
+    const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+    const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+    function showInstallBanner(){if(isStandalone||localStorage.getItem('installDismissed')==='1')return;installBanner.classList.add('show')}
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;showInstallBanner()});
+    installButton.onclick=async()=>{if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBanner.classList.remove('show')}else if(isIOS){installHint.textContent='اضغط مشاركة ⎋ ثم اختر «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»'}};
+    installBanner.querySelector('.install-close').onclick=()=>{installBanner.classList.remove('show');localStorage.setItem('installDismissed','1')};
+    if(isIOS&&!isStandalone)setTimeout(showInstallBanner,1200);
+    window.addEventListener('appinstalled',()=>{installBanner.classList.remove('show');localStorage.setItem('installDismissed','1')});
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(registration=>{if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'});registration.addEventListener('updatefound',()=>{const worker=registration.installing;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='activated')window.location.reload()})})}).catch(()=>{})})}
     loadMeta();
   </script>
 </body>
