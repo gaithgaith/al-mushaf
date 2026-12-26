@@ -1,0 +1,21 @@
+{
+  "name": "المصحف الشريف",
+  "short_name": "المصحف",
+  "description": "المصحف الشريف - قراءة وآيات تفاعلية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./adam.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2ed",
+  "theme_color": "#1f7a5a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
