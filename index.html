@@ -134,19 +134,29 @@
       let contentTop=420;
       if(sacred.classList.contains('show')){
         ctx.fillStyle='#805c20';ctx.font='800 24px Tahoma';
-        ctx.fillText(sacred.textContent,540,390);contentTop=430;
+        drawWrappedText(ctx,sacred.textContent,540,390,840,32,'center');contentTop=430;
       }
 
-      ctx.fillStyle='#26382f';ctx.font='700 74px Geeza Pro,Traditional Arabic,Arial';
+      ctx.fillStyle='#26382f';ctx.font='700 78px Geeza Pro,Traditional Arabic,Arial';
       const ayah=document.getElementById('dailyAyah').textContent;
-      const ayahHeight=drawWrappedText(ctx,ayah,540,contentTop+150,820,112,'center');
+      const ayahTop=contentTop+185;
+      const ayahHeight=drawWrappedText(ctx,ayah,540,ayahTop,820,118,'center');
 
       ctx.fillStyle='#718078';ctx.font='700 34px Tahoma';
-      ctx.fillText(document.getElementById('dailySource').textContent,540,contentTop+150+ayahHeight+70);
+      ctx.fillText(document.getElementById('dailySource').textContent,540,ayahTop+ayahHeight+70);
 
-      ctx.fillStyle='rgba(31,122,90,.08)';ctx.beginPath();ctx.roundRect(250,1120,580,92,46);ctx.fill();
-      ctx.fillStyle='#1f7a5a';ctx.font='800 34px Tahoma';ctx.fillText('المصحف الشريف',540,1180);
-      ctx.fillStyle='#9a7441';ctx.font='700 22px Tahoma';ctx.fillText('آية من كتاب الله',540,1242);
+      ctx.fillStyle='#d9c58a';ctx.font='800 42px Tahoma';ctx.fillText('◆',540,ayahTop+ayahHeight+150);
+      ctx.strokeStyle='rgba(31,122,90,.18)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(330,ayahTop+ayahHeight+150);ctx.lineTo(470,ayahTop+ayahHeight+150);ctx.moveTo(610,ayahTop+ayahHeight+150);ctx.lineTo(750,ayahTop+ayahHeight+150);ctx.stroke();
+
+      ctx.fillStyle='rgba(31,122,90,.055)';ctx.beginPath();ctx.arc(540,994,72,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='rgba(31,122,90,.14)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(540,994,56,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle='#b99a55';ctx.beginPath();ctx.moveTo(540,956);ctx.lineTo(562,994);ctx.lineTo(540,1032);ctx.lineTo(518,994);ctx.closePath();ctx.fill();
+
+      ctx.fillStyle='rgba(31,122,90,.08)';ctx.beginPath();ctx.roundRect(250,1065,580,92,46);ctx.fill();
+      ctx.fillStyle='#1f7a5a';ctx.font='800 34px Tahoma';ctx.fillText('المصحف الشريف',540,1125);
+      ctx.fillStyle='#9a7441';ctx.font='700 22px Tahoma';ctx.fillText('آية من كتاب الله',540,1185);
+      ctx.strokeStyle='#cdb978';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(430,1225);ctx.lineTo(650,1225);ctx.stroke();
       return new Promise(resolve=>canvas.toBlob(resolve,'image/png',1));
     }
     document.getElementById('shareDailyVerse').onclick=async()=>{const button=document.getElementById('shareDailyVerse');button.disabled=true;button.textContent='جارٍ تجهيز الصورة';try{const blob=await createVerseImage();if(!blob)throw Error('image failed');const file=new File([blob],'ayah-quote.png',{type:'image/png'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'آية قرآنية',text:`${document.getElementById('dailyGreeting').textContent} — المصحف الشريف`})}else{const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ayah-quote.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}catch(e){button.textContent='تعذر المشاركة'}finally{setTimeout(()=>{button.disabled=false;button.textContent='مشاركة الآية'},1500)}};

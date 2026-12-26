@@ -1,4 +1,4 @@
-const CACHE_NAME='quran-app-v15';
+const CACHE_NAME='quran-app-v17';
 const APP_ASSETS=['./','./index.html','./adam.html','./quran-data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
