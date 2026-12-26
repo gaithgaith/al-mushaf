@@ -59,7 +59,7 @@
     .install-banner.show{display:flex}.install-banner img{width:48px;height:48px;border-radius:12px}.install-copy{min-width:0;flex:1}.install-copy strong{display:block;font-size:14px}.install-copy span{display:block;margin-top:2px;color:#7d8a82;font:700 11px Tahoma}.install-button{height:42px;border:0;border-radius:12px;padding:0 14px;background:var(--green);color:#fff;font:800 12px Tahoma}.install-close{width:36px;height:36px;border:0;border-radius:50%;background:#eef4f0;color:#718078;font-size:18px}.install-banner.ios{bottom:84px}
     @keyframes install-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
     @media(max-width:560px){.install-banner{left:8px;right:8px;bottom:84px;min-height:72px;padding:10px}.install-button{height:44px;padding:0 12px}.install-copy strong{font-size:15px}.install-copy span{line-height:1.6}}
-    @media(display-mode:standalone){.install-banner{display:none!important}}
+    @media(display-mode:standalone){.install-banner{display:none!important}#navInstall{display:none!important}}
     body.night{background:#17140f}body.night main .page{background:#1b1a15;color:#ece7d8}body.night .page{background:#1b1a15;box-shadow:inset 0 0 0 7px #252016,inset 0 0 0 9px #1f7a5a,inset 0 0 0 11px #15543f}body.night .verses{color:#eee8d6}body.night .surah-header h1,body.night .bismillah{color:#b9d7c7}body.night .surah-header{border-color:#3c5548}body.night .toolbar .tool-button{background:#272116;color:#e6dcc1;border-color:#705b3b}body.night .verse-number{background:#262116;color:#eadcba}body.night .bottom-nav{background:rgba(35,42,38,.96);border-color:#3c5548}    body.night .daily-card{background:#1b1a15;box-shadow:0 14px 45px rgba(0,0,0,.25)}body.night .adhkar-card,body.night .adhkar-tabs button{background:#1b1a15;border-color:#3c5548;color:#ece7d8}body.night .adhkar-text{color:#eee8d6}body.night .adhkar-tabs button.active{background:var(--green);color:#fff}body.night .daily-ayah{color:#eee8d6}body.night .daily-date,body.night .daily-source{color:#9aa89f}
 
     body.large-text .verses{font-size:clamp(34px,4vw,44px)}
@@ -78,7 +78,7 @@
   </div>
   <section class="adhkar-page" id="adhkarPage"><div class="adhkar-panel"><div class="adhkar-tabs"><button type="button" data-category="morning">أذكار الصباح</button><button type="button" data-category="evening">أذكار المساء</button><button type="button" data-category="afterPrayer">أذكار بعد الصلاة</button></div><div class="adhkar-list" id="adhkarList"></div></div></section>
   <div class="floating-player" id="player"><button class="player-play" id="playerToggle">▶</button><div class="player-info"><strong id="playerTitle">التلاوة</strong><span id="playerStatus">متوقف</span></div></div>
-  <nav class="bottom-nav" aria-label="التنقل"><button class="active" type="button"><span>⌂</span><small>الرئيسية</small></button><button type="button" id="navSurahs"><span>۞</span><small>السور</small></button><button type="button" id="navAdhkar"><span>◉</span><small>الأذكار</small></button><button type="button" id="navNight"><span>☾</span><small>الوضع</small></button></nav>
+  <nav class="bottom-nav" aria-label="التنقل"><button class="active" type="button"><span>⌂</span><small>الرئيسية</small></button><button type="button" id="navSurahs"><span>۞</span><small>السور</small></button><button type="button" id="navAdhkar"><span>◉</span><small>الأذكار</small></button><button type="button" id="navInstall"><span>↓</span><small>تثبيت</small></button><button type="button" id="navNight"><span>☾</span><small>الوضع</small></button></nav>
   <aside class="install-banner" id="installBanner" aria-live="polite"><img src="icon-192.png" alt="المصحف الشريف"><div class="install-copy"><strong>تثبيت المصحف الشريف</strong><span id="installHint">أضف التطبيق للشاشة الرئيسية للوصول السريع والعمل بدون إنترنت</span></div><button class="install-button" id="installButton" type="button">تثبيت</button><button class="install-close" id="installClose" type="button" aria-label="إغلاق">×</button></aside>
   <script src="quran-data.js"></script>
   <script>
@@ -167,9 +167,11 @@
     const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
     const isMobile=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
     const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-    function showInstallBanner(){if(isStandalone||localStorage.getItem('installPromptSeen')==='1')return;installBanner.classList.add('show');localStorage.setItem('installPromptSeen','1')}
+    function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show')}
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(isMobile)showInstallBanner()});
-    installButton.onclick=async()=>{if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط مشاركة ⎋ ثم اختر «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»'}};
+    async function openInstallPrompt(){showInstallBanner();if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط زر المشاركة ⎋ في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='افتح قائمة المتصفح ⋮، ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»'}};
+    installButton.onclick=openInstallPrompt;
+    document.getElementById('navInstall')?.addEventListener('click',openInstallPrompt);
     installBanner.querySelector('.install-close').onclick=()=>installBanner.classList.remove('show');
     if(isMobile&&!isStandalone)setTimeout(showInstallBanner,900);
     window.addEventListener('appinstalled',()=>{installBanner.classList.remove('show');localStorage.setItem('installPromptSeen','1')});
