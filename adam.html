@@ -167,7 +167,7 @@
     const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
     const isMobile=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
     const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-    function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show')}
+    function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show');clearTimeout(window.installBannerTimer);window.installBannerTimer=setTimeout(()=>installBanner.classList.remove('show'),4000)}
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(isMobile)showInstallBanner()});
     async function openInstallPrompt(){showInstallBanner();if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط زر المشاركة ⎋ في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='افتح قائمة المتصفح ⋮، ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»'}};
     installButton.onclick=openInstallPrompt;
