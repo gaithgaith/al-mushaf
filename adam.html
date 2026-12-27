@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
   <meta name="theme-color" content="#1f7a5a">
+  <meta name="application-name" content="المصحف الشريف">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -215,12 +216,13 @@
     let installPrompt=null;
     const installBanner=document.getElementById('installBanner'),installButton=document.getElementById('installButton'),installHint=document.getElementById('installHint');
     const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
-    const isMobile=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
+    const isAndroid=/Android/.test(navigator.userAgent);
+    const isMobile=isAndroid||isIOS;
     const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
     function hideInstallBanner(){clearTimeout(window.installBannerTimer);installBanner.classList.remove('show')}
     function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show');clearTimeout(window.installBannerTimer);window.installBannerTimer=setTimeout(hideInstallBanner,10000)}
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(isMobile&&!installBanner.classList.contains('show'))showInstallBanner()});
-    async function openInstallPrompt(){showInstallBanner();if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط زر المشاركة ⎋ في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='افتح قائمة المتصفح ⋮، ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»'}};
+    async function openInstallPrompt(){showInstallBanner();if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط زر المشاركة ⎋ في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»'}else if(isAndroid){installHint.textContent='افتح قائمة كروم ⋮، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'}};
     installButton.onclick=openInstallPrompt;
     document.getElementById('navInstall')?.addEventListener('click',openInstallPrompt);
     installBanner.querySelector('.install-close').onclick=hideInstallBanner;

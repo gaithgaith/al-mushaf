@@ -1,4 +1,4 @@
-const CACHE_NAME='quran-app-v17';
+const CACHE_NAME='quran-app-v18';
 const APP_ASSETS=['./','./index.html','./adam.html','./quran-data.js','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>{
@@ -27,7 +27,7 @@ self.addEventListener('fetch',event=>{
       return response;
     }).catch(async()=>{
       const cached=await caches.match(event.request);
-      return cached||caches.match('./adam.html')||caches.match('./index.html');
+      return cached||caches.match('./index.html')||caches.match('./adam.html');
     }));
     return;
   }
