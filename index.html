@@ -142,6 +142,45 @@
     function updateSacredMonth(now){const hijri=getHijriDate(now);const sacred={1:'شهر محرّم، من الأشهر الحرم',7:'شهر رجب، من الأشهر الحرم',11:'شهر ذي القعدة، من الأشهر الحرم',12:'شهر ذي الحجة، من الأشهر الحرم'};const alert=document.getElementById('sacredMonthAlert');const message=sacred[hijri.monthNumber];alert.classList.toggle('show',!!message);alert.textContent=message?`نحن الآن في ${message} — فليحسن المسلم استغلال هذا الشهر في العبادة والإحسان.`:'';return hijri}
     function normalizeArabic(text){return (text||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/ٱ/g,'ا')}
     function getContext(now=new Date()){const hijri=getHijriDate(now);const hour=now.getHours();return {day:now.getDay(),hijriMonth:hijri.monthNumber,hijriDay:hijri.day,period:hour<11?'fajr':hour<16?'noon':hour<19?'afternoon':'night'}}
+    function getAyahTafsir(item){
+      const text=normalizeArabic(item.text);
+      if(item.surah===97)return 'تفسير مختصر: بيان تعظيم ليلة القدر وتشريفها بالغرض فيها المبارك، وحث العبد على الاستعداد والعبادة في الليالي المتأخرة من رمضان.';
+      if(item.surah===18&&item.ayah<=110)return 'تفسير مختصر: سورة الكهف فيها دروس الإيمان والصبر وحسن التوكل، وتعمل القراءة بها شرعياً وفق النصوص المأثورة دون نسبة فضيلة غير ثابتة.';
+      if(/رمضان|صيام|الصوم/.test(text))return 'تفسير مختصر: الآية أصل شرعي للعبادة والانضباط، وتربط الصيام بالتقوى وطلب المغفرة والعمل القلبي والبدني.';
+      if(/الصلاة|صلوا/.test(text))return 'تفسير مختصر: الآية تدعو إلى المحافظة على العبادة وإقامة الصلاة، وهي رابط المسلم المستمر بالله في مختلف أوقاته.';
+      if(/فجر|سحر|ليل|قيام/.test(text))return 'تفسير مختصر: الآية تصف أوقات الاستغفار والقيام وتدبر الليل والنهار، وتعليم المسلم أن يخصص من وقته عبادةً وذكرًا.';
+      if(/رحمة|مغفرة|غفر|عفو/.test(text))return 'تفسير مختصر: الآية تفتح باب الرجاء وترسخ أن رحمة الله ومغفرته لا تنتفي بالتوبة والإنابة، مع وجوب حمل النص بحسن العمل.';
+      if(/توبة|استغفار/.test(text))return 'تفسير مختصر: الآية تحث على الرجوع إلى الله صادقاً، مع الإصرار على ترك الذنب والاستمرار في الاستغفار والإحسان.';
+      if(/صبر|اصبر/.test(text))return 'تفسير مختصر: الآية تبين أن الصبر والثبات مرتبطان بالتوكل واليقين، وأن الله لا يضيع أثر العاملين الصالحين.';
+      if(/توكل|حسبه/.test(text))return 'تفسير مختصر: الآية تبني اعتماد القلب على الله تعالى، مع الأخذ بالأسباب المشروعة وطلب الحلال والثقة بحسن تدبيره.';
+      if(/ذكر الله|اطمأن/.test(text))return 'تفسير مختصر: ذكر الله سبب لسكينة القلب وطمأنينته؛ وهو عبادة مستمرة وحضور القلب في أمور الحياة.';
+      return 'تفسير مختصر: تحوي الآية معنى شرعياً من معاني الهداية أو العبادة أو التقوى، ويرجى تدبرها بجوار الآيات والسياق القرآني كاملًا.';
+    }
+    function getDailyReflection(item,context){
+      const text=normalizeArabic(item.text);
+      if(context.period==='fajr')return 'رسالة تدبر الصباح: ابدأ يومك بذكر الله، ومنَح قلبك بداية هادئة قبل أن تؤثر مشاغل العالم عليك.';
+      if(context.period==='night')return 'رسالة تدبر المساء: اخلُ إلى نفسك بقليل من الاستغفار ومحاسبة العمل، وأنهِ يومك بهدوء وإحسان.';
+      if(context.hijriMonth===9&&context.hijriDay>=21)return 'تذكير العشر الأواخر: اجعل من قيام الليل والدعاء والاستغفار ورداً ثابتاً، ولا تجعل الاستراحة سبباً لإغفال فرصة السعي.';
+      if(context.hijriMonth===9)return 'رسالة رمضان: اجعل هذا اليوم فرصةً للقرآن والنية الصالحة والقرب من الله، واسأل الله الإخلاص والمغفرة.';
+      if(context.hijriMonth===12&&context.hijriDay===9)return 'تذكير عرفة: الدعاء والتوبة والمغفرة بابها واسع، وقد ثبت فضل الدعاء والدموع في هذا اليوم للحاج وغير الحاج بحسب الأحكام الشرعية.';
+      if(context.hijriMonth===12&&context.hijriDay<=10)return 'رسالة العشر: استكثر من ذكر الله والعمل الصالح، واحفظ على عبادتك ترتيباً مستمرًا لا مبالغات غير مأثورة.';
+      if(context.day===5)return 'تذكير الجمعة: بدأ يومك بذكر الله وأكمل طاعاتك، واقرأ من القرآن بحضور القلب؛ ولا تجعل الفضائل منفصلة عن الأدلة الصحيحة.';
+      if(/رحمة|مغفرة/.test(text))return 'رسالة تدبر: الأمل في رحمة الله لا يلغي عمل القلب والبدن؛ اجعل الرجاء قوةً للتوبة والإحسان.';
+      if(/صبر/.test(text))return 'رسالة تدبر: الصبر لا يعني ترك السبب، بل الثبات على عمل الله في حال الضيق والاستحقاق.';
+      return 'رسالة تدبر: اجعل لهذه الآية موضعاً في يومك، واختر عملاً صالحاً صغيراً تكرره بإخلاص.';
+    }
+    function getOccasionText(now=new Date()){
+      const context=getContext(now);
+      if(context.day===5)return 'تذكير يوم الجمعة';
+      if(context.hijriMonth===9&&context.hijriDay>=21)return 'العشر الأواخر من رمضان';
+      if(context.hijriMonth===9)return 'شهر رمضان المبارك';
+      if(context.hijriMonth===12&&context.hijriDay===9)return 'يوم عرفة';
+      if(context.hijriMonth===12&&context.hijriDay===10)return 'عيد الأضحى المبارك';
+      if(context.hijriMonth===12&&context.hijriDay<=10)return 'العشر الأوائل من ذي الحجة';
+      if(context.hijriMonth===10&&context.hijriDay===1)return 'عيد الفطر المبارك';
+      if(context.hijriMonth===1)return 'شهر محرم';
+      return now.getHours()<18?'محتوى الصباح':'محتوى المساء';
+    }
     function scoreDailyAyah(item,context){
       const text=normalizeArabic(item.text);let score=0;
       if(context.day===5){if(item.surah===18)score+=110;if(/جمعة|الصلاة|ذكر الله/.test(text))score+=55}
@@ -157,6 +196,19 @@
     }
     function chooseNextAyah(){
       if(!dailyAyahs.length)return;
+      const today=new Date().toISOString().slice(0,10);
+      if(sessionStorage.getItem('dailyAyahDate')!==today){
+        sessionStorage.setItem('dailyAyahDate',today);
+        sessionStorage.removeItem('dailyAyahSeen');
+      }
+      if(sessionStorage.getItem('dailyAyahDateSelection')===today&&!dailySelection){
+        const selectedGlobal=Number(sessionStorage.getItem('dailyAyahGlobalSelection'));
+        dailySelection=dailyAyahs.find(item=>item.global===selectedGlobal)||null;
+      }
+      if(dailySelection&&sessionStorage.getItem('dailyAyahDateSelection')===today){
+        updateDailyPage();
+        return;
+      }
       let seen=[];
       try{const saved=JSON.parse(sessionStorage.getItem('dailyAyahSeen')||'[]');if(Array.isArray(saved))seen=saved.filter(global=>Number.isInteger(global)&&global>=1)}catch(e){}
       if(dailySelection&&!seen.includes(dailySelection.global))seen.push(dailySelection.global);
@@ -168,13 +220,18 @@
       const pool=ranked.slice(0,poolSize);
       const next=(pool[Math.floor(Math.random()*pool.length)]||ranked[0]).item;
       seen.push(next.global);dailyIndex=dailyAyahs.indexOf(next);dailySelection=next;
-      sessionStorage.setItem('dailyAyahSeen',JSON.stringify(seen));updateDailyPage();
+      sessionStorage.setItem('dailyAyahSeen',JSON.stringify(seen));sessionStorage.setItem('dailyAyahDateSelection',today);sessionStorage.setItem('dailyAyahGlobalSelection',String(next.global));updateDailyPage();
     }
     function updateDailyPage(){
       const now=new Date(),context=getContext(now);
       if(!dailySelection&&dailyAyahs.length)dailySelection=dailyAyahs[0];
       if(!dailySelection)return;
       const surah=window.QURAN_DATA?.surahs[dailySelection.surah-1];
+      const occasion=getOccasionText(now);
+      const tafsir=getAyahTafsir(dailySelection);
+      const reflection=getDailyReflection(dailySelection,context);
+      dailySelection.tafsir=tafsir;
+      dailySelection.reflection=reflection;
       let greeting=(context.period==='fajr')?'أذكار الصباح والفجر':(context.period==='night')?'آية المساء والليل':'آية في وقتها';
       let evidence='';
       if(context.day===5){greeting='جمعة مباركة — مع سورة الكهف';evidence='فضل قراءة سورة الكهف يوم الجمعة ورد في سنن أبي داود برقم 3631 ونحوه عند النسائي؛ وهي فضيلة معتبرة بمقاييس الحديث، فلا نثبتها لأكثر من نصها الثابت.'}
@@ -246,6 +303,13 @@
       ctx.fillStyle='#718078';ctx.font='700 34px Tahoma';
       ctx.fillText(document.getElementById('dailySource').textContent,540,ayahTop+ayahHeight+70);
 
+      if(dailySelection){
+        ctx.fillStyle='#805c20';ctx.font='800 27px Tahoma';
+        drawWrappedText(ctx,dailySelection.tafsir||getAyahTafsir(dailySelection),540,ayahTop+ayahHeight+125,820,36,'center');
+        ctx.fillStyle='#718078';ctx.font='700 24px Tahoma';
+        drawWrappedText(ctx,dailySelection.reflection||getDailyReflection(dailySelection,getContext()),540,ayahTop+ayahHeight+260,820,34,'center');
+      }
+
       ctx.fillStyle='#d9c58a';ctx.font='800 42px Tahoma';ctx.fillText('◆',540,ayahTop+ayahHeight+150);
       ctx.strokeStyle='rgba(31,122,90,.18)';ctx.lineWidth=2;
       ctx.beginPath();ctx.moveTo(330,ayahTop+ayahHeight+150);ctx.lineTo(470,ayahTop+ayahHeight+150);ctx.moveTo(610,ayahTop+ayahHeight+150);ctx.lineTo(750,ayahTop+ayahHeight+150);ctx.stroke();
@@ -260,10 +324,68 @@
       ctx.strokeStyle='#cdb978';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(430,1225);ctx.lineTo(650,1225);ctx.stroke();
       return new Promise(resolve=>canvas.toBlob(resolve,'image/png',1));
     }
-    document.getElementById('shareDailyVerse').onclick=async()=>{const button=document.getElementById('shareDailyVerse');button.disabled=true;button.textContent='جارٍ تجهيز الصورة';try{const blob=await createVerseImage();if(!blob)throw Error('image failed');const file=new File([blob],'ayah-quote.png',{type:'image/png'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'آية قرآنية',text:`${document.getElementById('dailyGreeting').textContent} — المصحف الشريف`})}else{const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ayah-quote.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}catch(e){button.textContent='تعذر المشاركة'}finally{setTimeout(()=>{button.disabled=false;button.textContent='مشاركة الآية'},1500)}};
+    document.getElementById('shareDailyVerse').onclick=async()=>{
+      const button=document.getElementById('shareDailyVerse');
+      requestDailyReminders();
+      button.disabled=true;button.textContent='جارٍ تجهيز الصورة';
+      try{
+        const blob=await createVerseImage();if(!blob)throw Error('image failed');
+        const file=new File([blob],'ayah-quote.png',{type:'image/png'});
+        const context=getContext(),occasion=getOccasionText(),tafsir=dailySelection?.tafsir||getAyahTafsir(dailySelection||{}),reflection=dailySelection?.reflection||getDailyReflection(dailySelection||{},context);
+        const shareText=[
+          document.getElementById('dailyGreeting').textContent,
+          occasion,
+          document.getElementById('dailyDate').textContent,
+          '',
+          document.getElementById('dailyAyah').textContent,
+          document.getElementById('dailySource').textContent,
+          '',
+          tafsir,
+          '',
+          reflection,
+          '',
+          'المصحف الشريف'
+        ].join('\n');
+        if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+          await navigator.share({files:[file],title:'المصحف الشريف',text:shareText});
+        }else{
+          const url=URL.createObjectURL(blob);const link=document.createElement('a');
+          link.href=url;link.download='ayah-quote.png';link.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }
+      }catch(e){button.textContent='تعذر المشاركة'}finally{setTimeout(()=>{button.disabled=false;button.textContent='مشاركة الآية'},1500)}
+    };
     function renderAdhkar(category){const list=document.getElementById('adhkarList');localStorage.setItem('adhkarCategory',category);document.querySelectorAll('.adhkar-tabs button').forEach(button=>button.classList.toggle('active',button.dataset.category===category));list.innerHTML=adhkar[category].map((item,index)=>`<article class="adhkar-card" data-index="${index}" data-count="${item.count}"><p class="adhkar-text">${item.text}</p><div class="adhkar-footer"><span class="adhkar-reference">${item.reference}</span><button class="adhkar-counter" type="button" title="ضغط للعد">${item.count}</button></div></article>`).join('');list.querySelectorAll('.adhkar-card').forEach(card=>{card.onclick=()=>{if(card.classList.contains('removing'))return;const counter=card.querySelector('.adhkar-counter');let remaining=Number(card.dataset.count)-1;if(remaining<=0){card.dataset.count='0';card.classList.add('done','removing');counter.textContent='تم';card.style.opacity='0';card.style.transform='translateY(-8px) scale(.98)';setTimeout(()=>card.remove(),220)}else{card.dataset.count=String(remaining);counter.textContent=remaining}}})}
     document.querySelectorAll('.adhkar-tabs button').forEach(button=>button.onclick=()=>renderAdhkar(button.dataset.category));
-    function loadMeta(){try{if(!window.QURAN_DATA)throw Error('missing bundled data');surahs=window.QURAN_DATA.references;if(!dailyAyahs.length){window.QURAN_DATA.surahs.forEach(surah=>surah.ayahs.forEach(ayah=>dailyAyahs.push({global:ayah.number,surah:surah.number,ayah:ayah.numberInSurah,text:ayah.text.replace(/^\uFEFF/,'')})))}renderList(surahs);const saved=Number(localStorage.getItem('lastSurah'));loadSurah(saved>=1&&saved<=114?saved:1);updateReadingBookmark();chooseNextAyah();if(location.hash==='\u0023quran'){showQuran();restoreReadingPosition()}else if(location.hash==='\u0023adhkar')showAdhkar();else showDaily();if(!window.dailyAyahTimer)window.dailyAyahTimer=setInterval(chooseNextAyah,30000)}catch(e){quranContent.innerHTML='<div class="error">تعذر تحميل المصحف المدمج.</div>'}}
+    let reminderTimer=null;
+    function sendDailyReminder(period){
+      if(!('Notification' in window)||Notification.permission!=='granted')return;
+      const today=new Date().toISOString().slice(0,10);
+      const key=`dailyReminder-${period}-${today}`;
+      if(localStorage.getItem(key))return;
+      const title=period==='morning'?'وردك القرآني الصباحي':'وردك القرآني المسائي';
+      const text=period==='morning'?'ابدأ يومك بآية قرآنية وتدبر قصير.':'اختم يومك بآية سكينة واستغفار ومحاسبة النفس.';
+      new Notification(title,{body:text,icon:'icon-192.png',tag:key});
+      localStorage.setItem(key,'1');
+    }
+    function scheduleLocalReminders(){
+      if(localStorage.getItem('quranDailyReminders')!=='1')return;
+      const check=()=>{
+        const hour=new Date().getHours();
+        if(hour>=7&&hour<8)sendDailyReminder('morning');
+        if(hour>=20&&hour<21)sendDailyReminder('evening');
+      };
+      check();clearInterval(reminderTimer);reminderTimer=setInterval(check,60000);
+    }
+    async function requestDailyReminders(){
+      if(!('Notification' in window)||localStorage.getItem('quranDailyReminderAsked')==='1')return;
+      localStorage.setItem('quranDailyReminderAsked','1');
+      if(confirm('هل تريد تفعيل تذكير صباحي ومسائي داخل التطبيق؟')){
+        const permission=await Notification.requestPermission();
+        if(permission==='granted'){localStorage.setItem('quranDailyReminders','1');scheduleLocalReminders()}
+      }
+    }
+    function loadMeta(){try{if(!window.QURAN_DATA)throw Error('missing bundled data');surahs=window.QURAN_DATA.references;if(!dailyAyahs.length){window.QURAN_DATA.surahs.forEach(surah=>surah.ayahs.forEach(ayah=>dailyAyahs.push({global:ayah.number,surah:surah.number,ayah:ayah.numberInSurah,text:ayah.text.replace(/^\uFEFF/,'')})))}renderList(surahs);const saved=Number(localStorage.getItem('lastSurah'));loadSurah(saved>=1&&saved<=114?saved:1);updateReadingBookmark();chooseNextAyah();scheduleLocalReminders();if(location.hash==='\u0023quran'){showQuran();restoreReadingPosition()}else if(location.hash==='\u0023adhkar')showAdhkar();else showDaily();if(!window.dailyAyahTimer)window.dailyAyahTimer=setInterval(chooseNextAyah,30000)}catch(e){quranContent.innerHTML='<div class="error">تعذر تحميل المصحف المدمج.</div>'}}
     function renderList(list){surahList.innerHTML='';list.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='surah-item'+(s.number===currentSurah?' active':'');b.dataset.number=s.number;b.setAttribute('aria-label',`فتح سورة ${s.name.replace('سُورَةُ ','')}`);b.title=`فتح سورة ${s.name.replace('سُورَةُ ','')}`;b.innerHTML=`<span class="surah-number">${s.number}</span><span>${s.name.replace('سُورَةُ ','')}</span><span class="surah-meta">${s.numberOfAyahs} آية</span>`;b.onclick=()=>{showQuran();loadSurah(s.number);const firstAyah=window.QURAN_DATA.surahs[s.number-1].ayahs.find(a=>s.number!==1||a.numberInSurah!==1)||window.QURAN_DATA.surahs[s.number-1].ayahs[0];if(firstAyah)saveReadingPosition(firstAyah.number);window.scrollTo({top:0,behavior:'smooth'})};surahList.appendChild(b)})}
     function saveReadingPosition(ayahGlobal){localStorage.setItem('lastSurah',String(currentSurah));if(ayahGlobal)localStorage.setItem('lastAyah',String(ayahGlobal));localStorage.setItem('lastScroll',String(window.scrollY));updateReadingBookmark()}
     function updateReadingBookmark(){const button=document.getElementById('continueReading');if(!button||!window.QURAN_DATA)return;const surahNumber=Number(localStorage.getItem('lastSurah')),ayahNumber=Number(localStorage.getItem('lastAyah')),surah=window.QURAN_DATA.surahs[surahNumber-1],ayah=surah?.ayahs.find(item=>item.number===ayahNumber);button.textContent=ayah?`متابعة القراءة: ${surah.name.replace('سُورَةُ ','')} — آية ${ayah.numberInSurah}`:'ابدأ القراءة من سورة الفاتحة'}
