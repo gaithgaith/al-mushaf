@@ -482,8 +482,16 @@
       }
     }
     function loadLocationPrayerTimes(){
+      try{
+        const savedLocation=JSON.parse(localStorage.getItem('quranPrayerLocation')||'null');
+        if(savedLocation?.latitude&&savedLocation?.longitude){
+          fetchPrayerTimes(savedLocation.latitude,savedLocation.longitude);
+          return;
+        }
+      }catch(e){}
       if(!navigator.geolocation){document.getElementById('prayerStatus').textContent='المتصفح لا يدعم تحديد الموقع لمواقيت الصلاة.';return}
       navigator.geolocation.getCurrentPosition(position=>{
+        localStorage.setItem('quranPrayerLocation',JSON.stringify({latitude:position.coords.latitude,longitude:position.coords.longitude,savedAt:Date.now()}));
         fetchPrayerTimes(position.coords.latitude,position.coords.longitude);
       },()=>{
         document.getElementById('prayerStatus').textContent='اسمح بتحديد الموقع لعرض مواقيت الصلاة بدقة.';
