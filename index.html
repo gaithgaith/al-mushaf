@@ -81,7 +81,6 @@
   <section class="adhkar-page" id="adhkarPage"><div class="adhkar-panel"><div class="adhkar-tabs"><button type="button" data-category="morning">أذكار الصباح</button><button type="button" data-category="evening">أذكار المساء</button><button type="button" data-category="afterPrayer">أذكار بعد الصلاة</button></div><div class="adhkar-list" id="adhkarList"></div></div></section>
   <div class="floating-player" id="player"><button class="player-play" id="playerToggle">▶</button><div class="player-info"><strong id="playerTitle">التلاوة</strong><span id="playerStatus">متوقف</span></div></div>
   <nav class="bottom-nav" aria-label="التنقل"><button class="active" type="button"><span>⌂</span><small>الرئيسية</small></button><button type="button" id="navSurahs"><span>۞</span><small>السور</small></button><button type="button" id="navAdhkar"><span>◉</span><small>الأذكار</small></button><button type="button" id="navInstall"><span>↓</span><small>تثبيت</small></button><button type="button" id="navNight"><span>☾</span><small>الوضع</small></button></nav>
-  <aside class="install-banner" id="installBanner" aria-live="polite"><img src="icon-192.png" alt="المصحف الشريف"><div class="install-copy"><strong>تثبيت المصحف الشريف</strong><span id="installHint">أضف التطبيق للشاشة الرئيسية للوصول السريع والعمل بدون إنترنت</span></div><button class="install-button" id="installButton" type="button">تثبيت</button><button class="install-close" id="installClose" type="button" aria-label="إغلاق">×</button></aside>
   <div class="reading-saved" id="readingSavedNotice" role="status" aria-live="polite"></div>
   <script src="quran-data.js"></script>
   <script>
@@ -488,20 +487,13 @@
     document.addEventListener('touchend',event=>{const distance=event.changedTouches[0].clientX-swipeStartX;if(Math.abs(distance)<70)return;if(distance<0)showQuran();else showDaily()},{passive:true});
     if(localStorage.getItem('quranNight')==='1')document.body.classList.add('night');
     let installPrompt=null;
-    const installBanner=document.getElementById('installBanner'),installButton=document.getElementById('installButton'),installHint=document.getElementById('installHint');
     const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
     const isAndroid=/Android/.test(navigator.userAgent);
     const isMobile=isAndroid||isIOS;
     const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-    function hideInstallBanner(){clearTimeout(window.installBannerTimer);installBanner.classList.remove('show')}
-    function showInstallBanner(){if(isStandalone)return;installBanner.classList.add('show');clearTimeout(window.installBannerTimer);window.installBannerTimer=setTimeout(hideInstallBanner,10000)}
-    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(isMobile&&!installBanner.classList.contains('show'))showInstallBanner()});
-    async function openInstallPrompt(){showInstallBanner();if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')installBanner.classList.remove('show');installPrompt=null}else if(isIOS){installHint.textContent='اضغط زر المشاركة ⎋ في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»'}else if(isAndroid){installHint.textContent='افتح قائمة كروم ⋮، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'}else{installHint.textContent='افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»'}};
-    installButton.onclick=openInstallPrompt;
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
+    async function openInstallPrompt(){if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else if(isIOS){alert('اضغط زر المشاركة في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية»')}else if(isAndroid){alert('افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»')}else{alert('افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»')}};
     document.getElementById('navInstall')?.addEventListener('click',openInstallPrompt);
-    installBanner.querySelector('.install-close').onclick=hideInstallBanner;
-    if(isMobile&&!isStandalone)setTimeout(showInstallBanner,900);
-    window.addEventListener('appinstalled',()=>{installBanner.classList.remove('show');localStorage.setItem('installPromptSeen','1')});
     if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(registration=>{if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'})}).catch(()=>{})})}
     loadMeta();
   </script>
