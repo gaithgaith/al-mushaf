@@ -537,14 +537,11 @@
           return;
         }
       }catch(e){}
-      if(!navigator.geolocation){document.getElementById('prayerStatus').textContent='المتصفح لا يدعم تحديد الموقع لمواقيت الصلاة.';return}
-      navigator.geolocation.getCurrentPosition(position=>{
-        localStorage.setItem('quranPrayerLocation',JSON.stringify({latitude:position.coords.latitude,longitude:position.coords.longitude,savedAt:Date.now()}));
-        fetchPrayerTimes(position.coords.latitude,position.coords.longitude);
-      },()=>{
-        showCachedPrayerFallback();
-        requestGeolocationFallback();
-      },{enableHighAccuracy:true,timeout:10000,maximumAge:300000});
+      const retry=document.getElementById('prayerRetry');
+      retry.hidden=false;
+      document.getElementById('prayerStatus').textContent='اختر المنطقة أو فعّل تحديد الموقع لمرة واحدة.';
+      const selectedZone=localStorage.getItem('quranPrayerZone');
+      if(selectedZone&&prayerZonePoints[selectedZone])fetchPrayerTimes(prayerZonePoints[selectedZone][0],prayerZonePoints[selectedZone][1]);
     }
     function loadMeta(){try{if(!window.QURAN_DATA)throw Error('missing bundled data');surahs=window.QURAN_DATA.references;if(!dailyAyahs.length){window.QURAN_DATA.surahs.forEach(surah=>surah.ayahs.forEach(ayah=>dailyAyahs.push({global:ayah.number,surah:surah.number,ayah:ayah.numberInSurah,text:ayah.text.replace(/^\uFEFF/,'')})))}renderList(surahs);const saved=Number(localStorage.getItem('lastSurah'));loadSurah(saved>=1&&saved<=114?saved:1);updateReadingBookmark();chooseNextAyah();scheduleLocalReminders();setupPrayerZones();loadLocationPrayerTimes();if(location.hash==='\u0023quran'){showQuran();restoreReadingPosition()}else if(location.hash==='\u0023adhkar')showAdhkar();else if(location.hash==='\u0023prayer')showPrayer();else showDaily();if(!window.dailyAyahTimer){window.dailyAyahTimer=setInterval(()=>{const now=new Date();const context=getContext(now);const nextKey=`${context.day}-${context.hijriMonth}-${context.hijriDay}-${context.period}-${now.getHours()}`;const contextChanged=nextKey!==dynamicContextKey;if(contextChanged)refreshDynamicVerseContext(now);else showNextDynamicVerse()},40000)}}catch(e){quranContent.innerHTML='<div class="error">تعذر تحميل المصحف المدمج.</div>'}}
     function renderList(list){surahList.innerHTML='';list.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='surah-item'+(s.number===currentSurah?' active':'');b.dataset.number=s.number;b.setAttribute('aria-label',`فتح سورة ${s.name.replace('سُورَةُ ','')}`);b.title=`فتح سورة ${s.name.replace('سُورَةُ ','')}`;b.innerHTML=`<span class="surah-number">${s.number}</span><span>${s.name.replace('سُورَةُ ','')}</span><span class="surah-meta">${s.numberOfAyahs} آية</span>`;b.onclick=()=>{showQuran();loadSurah(s.number);const firstAyah=window.QURAN_DATA.surahs[s.number-1].ayahs.find(a=>s.number!==1||a.numberInSurah!==1)||window.QURAN_DATA.surahs[s.number-1].ayahs[0];if(firstAyah)saveReadingPosition(firstAyah.number);window.scrollTo({top:0,behavior:'smooth'})};surahList.appendChild(b)})}
@@ -592,9 +589,15 @@
     document.getElementById('adhkarTab').onclick=()=>showAdhkar();
     document.getElementById('prayerTab').onclick=showPrayer;
     document.getElementById('prayerRetry').onclick=()=>{
+      if(localStorage.getItem('quranPrayerLocationAsked')==='1'){
+        document.getElementById('prayerStatus').textContent='تم حفظ اختيارك للموقع. غيّر صلاحية الموقع من إعدادات المتصفح إن أردت تحديثه.';
+        document.getElementById('prayerRetry').hidden=false;
+        return;
+      }
       document.getElementById('prayerStatus').textContent='جارٍ طلب إذن تحديد الموقع...';
       document.getElementById('prayerRetry').hidden=true;
       if(!navigator.geolocation){document.getElementById('prayerStatus').textContent='المتصفح لا يدعم تحديد الموقع.';return}
+      localStorage.setItem('quranPrayerLocationAsked','1');
       navigator.geolocation.getCurrentPosition(position=>{
         localStorage.setItem('quranPrayerLocation',JSON.stringify({latitude:position.coords.latitude,longitude:position.coords.longitude,savedAt:Date.now()}));
         fetchPrayerTimes(position.coords.latitude,position.coords.longitude);
