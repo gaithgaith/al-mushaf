@@ -28,6 +28,7 @@
     .page-switcher{width:min(1180px,calc(100% - 28px));height:52px;margin:12px auto 0;padding:5px;display:flex;gap:5px;border:1px solid #e4ebe6;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(31,122,90,.07)}.page-switcher button{flex:1;border:0;border-radius:12px;background:transparent;color:#7d8a82;font:800 13px Tahoma;cursor:pointer}.page-switcher button.active{background:var(--green-soft);color:var(--green-dark)}
     .adhkar-page{width:min(1180px,calc(100% - 28px));margin:12px auto 92px;display:none}.adhkar-panel{width:min(820px,100%);margin:auto}.adhkar-tabs{display:flex;gap:8px;margin-bottom:12px}.adhkar-tabs button{flex:1;height:46px;border:1px solid #dde7e1;border-radius:14px;background:#fff;color:#718078;font:800 13px Tahoma;cursor:pointer}.adhkar-tabs button.active{border-color:var(--green);background:var(--green);color:#fff}.adhkar-list{display:grid;gap:10px}    .adhkar-card{position:relative;padding:18px 18px 14px;border:1px solid #e6ece8;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(31,122,90,.07);cursor:pointer;transition:opacity .22s ease,transform .22s ease,max-height .22s ease,padding .22s ease,margin .22s ease}.adhkar-card.removing{max-height:0;margin:0;padding-top:0;padding-bottom:0;overflow:hidden}.adhkar-card.done{opacity:.58}.adhkar-text{margin:0 0 12px;color:#26382f;font-family:"Geeza Pro","Traditional Arabic",serif;font-size:20px;line-height:2;text-align:center}.adhkar-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}.adhkar-reference{color:#8b9891;font:700 11px Tahoma}.adhkar-counter{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font:800 13px Tahoma}.adhkar-card.done .adhkar-counter{background:#dce7e1;color:#718078}
     .prayer-page{width:min(1180px,calc(100% - 28px));margin:12px auto 92px;display:none}.prayer-panel{width:min(820px,100%);margin:auto}.prayer-status{margin:0 0 12px;padding:14px 16px;border:1px solid #e6ece8;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(31,122,90,.07);text-align:center;color:#718078;font:700 13px/1.9 Tahoma}.prayer-list{display:grid;gap:10px}.prayer-card{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border:1px solid #e6ece8;border-radius:18px;background:#fff;box-shadow:0 6px 20px rgba(31,122,90,.07)}.prayer-card strong{color:var(--green-dark);font-size:16px}.prayer-card span{color:#718078;font:800 14px Tahoma}.prayer-card.next{border-color:#87bba3;background:var(--green-soft)}
+    .prayer-retry{width:100%;height:44px;margin:0 0 10px;border:0;border-radius:14px;background:var(--green);color:#fff;font:800 13px Tahoma;cursor:pointer}
     .daily-page{width:min(1180px,calc(100% - 28px));margin:16px auto 90px;min-height:calc(100vh - 174px);display:grid;align-items:center}.daily-ayah,.daily-source{transition:opacity .18s ease}.sacred-month-alert{display:none;margin:-16px 0 20px;padding:10px 14px;border:1px solid #e4c985;border-radius:12px;background:#fff8df;color:#805c20;font:800 13px Tahoma}.sacred-month-alert.show{display:block}.daily-card{position:relative;width:min(760px,100%);margin:auto;padding:50px 54px 38px;border:0;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#f7faf8 100%);box-shadow:0 14px 45px rgba(31,122,90,.13);text-align:center;overflow:hidden}.daily-card::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(31,122,90,.055);top:-150px;left:-90px}.greeting{margin:0 0 8px;color:var(--green);font-size:22px;font-weight:800}.daily-date{margin:0 0 12px;color:#8b9891;font:700 12px Tahoma}.prayer-times{margin:0 0 28px;color:#718078;font:700 12px/1.9 Tahoma}.daily-ayah{margin:0 auto 18px;color:#26382f;font-family:"Geeza Pro","Traditional Arabic",serif;font-size:clamp(27px,4vw,40px);line-height:1.9}.daily-source{margin:0 0 24px;color:#718078;font:700 13px Tahoma}.daily-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.daily-actions button{min-height:42px;border:0;border-radius:13px;padding:8px 17px;cursor:pointer;font:800 12px Tahoma}.open-surah{background:var(--green);color:#fff}.share-verse{background:var(--green-soft);color:var(--green-dark)}.continue-reading{background:#f6f1e5;color:#71562e}.continue-reading:hover{background:#eee3c8}body.night .continue-reading{background:#342c1d;color:#eadcba}
     aside{position:sticky;top:84px;height:calc(100vh - 106px);overflow:hidden;border:0;border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(31,122,90,.09)}
     .aside-head{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #edf1ee;background:#fff}.aside-head strong{font-size:19px}.aside-head span{color:#9a7441;font:700 12px Tahoma}
@@ -80,7 +81,7 @@
     <main><div class="page"><div class="surah-header"><div><h1 id="surahTitle">اختر سورة</h1><p id="surahMeta">القرآن الكريم كاملاً</p></div></div><div id="quranContent"><div class="loading"><div><div class="spinner"></div>جارٍ تحميل المصحف...</div></div></div></div></main>
   </div>
   <section class="adhkar-page" id="adhkarPage"><div class="adhkar-panel"><div class="adhkar-tabs"><button type="button" data-category="morning">أذكار الصباح</button><button type="button" data-category="evening">أذكار المساء</button><button type="button" data-category="afterPrayer">أذكار بعد الصلاة</button></div><div class="adhkar-list" id="adhkarList"></div></div></section>
-  <section class="prayer-page" id="prayerPage"><div class="prayer-panel"><p class="prayer-status" id="prayerStatus">جارٍ تحديد موقعك لتحميل المواقيت الدقيقة...</p><div class="prayer-list" id="prayerList"></div></div></section>
+  <section class="prayer-page" id="prayerPage"><div class="prayer-panel"><p class="prayer-status" id="prayerStatus">جارٍ تحديد موقعك لتحميل المواقيت الدقيقة...</p><button class="prayer-retry" id="prayerRetry" type="button" hidden>تفعيل تحديد الموقع للمواقيت الدقيقة</button><div class="prayer-list" id="prayerList"></div></div></section>
   <div class="floating-player" id="player"><button class="player-play" id="playerToggle">▶</button><div class="player-info"><strong id="playerTitle">التلاوة</strong><span id="playerStatus">متوقف</span></div></div>
   <nav class="bottom-nav" aria-label="التنقل"><button class="active" type="button"><span>⌂</span><small>الرئيسية</small></button><button type="button" id="navSurahs"><span>۞</span><small>السور</small></button><button type="button" id="navAdhkar"><span>◉</span><small>الأذكار</small></button><button type="button" id="navInstall"><span>↓</span><small>تثبيت</small></button><button type="button" id="navNight"><span>☾</span><small>الوضع</small></button></nav>
   <div class="reading-saved" id="readingSavedNotice" role="status" aria-live="polite"></div>
@@ -469,17 +470,42 @@
       const cacheKey=`quranPrayerCache-${today.toISOString().slice(0,10)}-${latitude.toFixed(3)}-${longitude.toFixed(3)}`;
       try{
         const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
-        if(cached?.timings){renderPrayerTimes(cached.timings);return}
+        if(cached?.timings){localStorage.setItem('quranLatestPrayerTimings',JSON.stringify(cached.timings));renderPrayerTimes(cached.timings);return}
         const response=await fetch(`https://api.aladhan.com/v1/timings/${date}?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&method=4&school=1`);
         if(!response.ok)throw Error('prayer API failed');
         const data=await response.json();
         const timings=data?.data?.timings;
         if(!timings)throw Error('missing timings');
         localStorage.setItem(cacheKey,JSON.stringify({timings}));
+        localStorage.setItem('quranLatestPrayerTimings',JSON.stringify(timings));
         renderPrayerTimes(timings);
       }catch(e){
-        document.getElementById('prayerStatus').textContent='تعذر تحميل مواقيت الصلاة الدقيقة حاليًا.';
+        showCachedPrayerFallback();
       }
+    }
+    function showCachedPrayerFallback(){
+      try{
+        const timings=JSON.parse(localStorage.getItem('quranLatestPrayerTimings')||'null');
+        if(timings){document.getElementById('prayerStatus').textContent='مواقيت المحفوظة · فعّل الموقع لتحديثها بدقة';renderPrayerTimes(timings)}
+      }catch(e){}
+      const retry=document.getElementById('prayerRetry');
+      retry.hidden=false;
+      retry.textContent='تفعيل تحديد الموقع للمواقيت الدقيقة';
+    }
+    function requestGeolocationFallback(){
+      if(!navigator.geolocation)return;
+      const retry=document.getElementById('prayerRetry');
+      retry.hidden=false;
+      const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+      const approximate={
+        'Asia/Riyadh':[24.7136,46.6753],'Asia/Dubai':[25.2048,55.2708],'Asia/Kuwait':[29.3759,47.9774],'Asia/Qatar':[25.2854,51.5310],
+        'Asia/Bahrain':[26.2235,50.5876],'Asia/Muscat':[23.5880,58.3829],'Asia/Amman':[31.9539,35.9106],'Asia/Beirut':[33.8938,35.5018],
+        'Asia/Damascus':[33.5138,36.2765],'Asia/Baghdad':[33.3152,44.3661],'Asia/Gaza':[31.5017,34.4668],'Africa/Cairo':[30.0444,31.2357],
+        'Africa/Casablanca':[33.5731,-7.5898],'Africa/Tunis':[36.8065,10.1815],'Africa/Algiers':[36.7538,3.0588],'Africa/Tripoli':[32.8872,13.1913],
+        'Africa/Khartoum':[15.5007,32.5599],'Asia/Aden':[15.3694,44.1910]
+      };
+      const point=approximate[timezone];
+      if(point&&!localStorage.getItem('quranLatestPrayerTimings'))fetchPrayerTimes(point[0],point[1]);
     }
     function loadLocationPrayerTimes(){
       try{
@@ -494,7 +520,8 @@
         localStorage.setItem('quranPrayerLocation',JSON.stringify({latitude:position.coords.latitude,longitude:position.coords.longitude,savedAt:Date.now()}));
         fetchPrayerTimes(position.coords.latitude,position.coords.longitude);
       },()=>{
-        document.getElementById('prayerStatus').textContent='اسمح بتحديد الموقع لعرض مواقيت الصلاة بدقة.';
+        showCachedPrayerFallback();
+        requestGeolocationFallback();
       },{enableHighAccuracy:true,timeout:10000,maximumAge:300000});
     }
     function loadMeta(){try{if(!window.QURAN_DATA)throw Error('missing bundled data');surahs=window.QURAN_DATA.references;if(!dailyAyahs.length){window.QURAN_DATA.surahs.forEach(surah=>surah.ayahs.forEach(ayah=>dailyAyahs.push({global:ayah.number,surah:surah.number,ayah:ayah.numberInSurah,text:ayah.text.replace(/^\uFEFF/,'')})))}renderList(surahs);const saved=Number(localStorage.getItem('lastSurah'));loadSurah(saved>=1&&saved<=114?saved:1);updateReadingBookmark();chooseNextAyah();scheduleLocalReminders();loadLocationPrayerTimes();if(location.hash==='\u0023quran'){showQuran();restoreReadingPosition()}else if(location.hash==='\u0023adhkar')showAdhkar();else if(location.hash==='\u0023prayer')showPrayer();else showDaily();if(!window.dailyAyahTimer){window.dailyAyahTimer=setInterval(()=>{const now=new Date();const context=getContext(now);const nextKey=`${context.day}-${context.hijriMonth}-${context.hijriDay}-${context.period}-${now.getHours()}`;const contextChanged=nextKey!==dynamicContextKey;if(contextChanged)refreshDynamicVerseContext(now);else showNextDynamicVerse()},40000)}}catch(e){quranContent.innerHTML='<div class="error">تعذر تحميل المصحف المدمج.</div>'}}
@@ -542,6 +569,19 @@
     document.getElementById('quranTab').onclick=continueReading;
     document.getElementById('adhkarTab').onclick=()=>showAdhkar();
     document.getElementById('prayerTab').onclick=showPrayer;
+    document.getElementById('prayerRetry').onclick=()=>{
+      document.getElementById('prayerStatus').textContent='جارٍ طلب إذن تحديد الموقع...';
+      document.getElementById('prayerRetry').hidden=true;
+      if(!navigator.geolocation){document.getElementById('prayerStatus').textContent='المتصفح لا يدعم تحديد الموقع.';return}
+      navigator.geolocation.getCurrentPosition(position=>{
+        localStorage.setItem('quranPrayerLocation',JSON.stringify({latitude:position.coords.latitude,longitude:position.coords.longitude,savedAt:Date.now()}));
+        fetchPrayerTimes(position.coords.latitude,position.coords.longitude);
+      },error=>{
+        showCachedPrayerFallback();
+        document.getElementById('prayerStatus').textContent=error.code===1?'تم رفض إذن الموقع. فعّل الموقع من إعدادات المتصفح أو استخدم المواقيت المحفوظة.':'تعذر تحديد الموقع حاليًا. استخدم المواقيت المحفوظة أو أعد المحاولة.';
+        document.getElementById('prayerRetry').hidden=false;
+      },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
+    };
     document.getElementById('navSurahs').onclick=()=>{showQuran();aside.classList.toggle('open')};
     document.getElementById('navAdhkar').onclick=()=>showAdhkar();
     if(document.getElementById('navSearch'))document.getElementById('navSearch').onclick=()=>{showQuran();searchInput.focus();searchInput.scrollIntoView({behavior:'smooth',block:'center'})};
